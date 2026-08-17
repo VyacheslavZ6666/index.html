@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор тортика 🎂</title>
+    <style>
+        body { font-family: 'Comic Sans MS', cursive; background: #fff0f5; display: flex; justify-content: center; padding: 20px; }
+        .box { background: white; padding: 30px; border-radius: 40px; box-shadow: 0 10px 30px pink; max-width: 350px; width: 100%; border: 4px solid #ffb6c1; }
+        h1 { text-align: center; color: #d87093; }
+        .item { background: #fdf5e6; padding: 15px; margin: 10px 0; border-radius: 20px; }
+        select, input { width: 100%; padding: 10px; border-radius: 20px; border: 2px solid #ffb6c1; font-size: 16px; margin-top: 5px; }
+        .total { background: #ff69b4; color: white; padding: 20px; border-radius: 60px; text-align: center; font-size: 28px; margin: 20px 0; }
+        .btn { background: #32cd32; color: white; border: none; padding: 15px; border-radius: 60px; font-size: 20px; width: 100%; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>✨ Собери торт ✨</h1>
+    
+    <div class="item">
+        <label>🥞 Размер (этажи):</label>
+        <select id="size">
+            <option value="1">1 этаж (500 руб)</option>
+            <option value="2">2 этажа (900 руб)</option>
+            <option value="3">3 этажа (1300 руб)</option>
+        </select>
+    </div>
+
+    <div class="item">
+        <label>🍫 Начинка:</label>
+        <select id="filling">
+            <option value="0">Шоколад (+0 руб)</option>
+            <option value="150">Клубника (+150 руб)</option>
+            <option value="200">Орехи (+200 руб)</option>
+        </select>
+    </div>
+
+    <div class="item">
+        <label>🎨 Декор:</label>
+        <select id="decor">
+            <option value="0">Без декора</option>
+            <option value="100">Цветы (+100 руб)</option>
+            <option value="150">Золото (+150 руб)</option>
+        </select>
+    </div>
+
+    <div class="total" id="priceDisplay">💰 500 руб</div>
+    <button class="btn" onclick="calcPrice()">🍰 Пересчитать</button>
+    <p style="text-align:center; font-size:12px; color:gray;">Кликни, и цена обновится!</p>
+</div>
+
+<script>
+function calcPrice() {
+    let size = document.getElementById('size').value;
+    let filling = document.getElementById('filling').value;
+    let decor = document.getElementById('decor').value;
+    let total = Number(size) + Number(filling) + Number(decor);
+    document.getElementById('priceDisplay').innerHTML = '💰 ' + total + ' руб';
+}
+window.onload = calcPrice;
+</script>
+</body>
+</html>
